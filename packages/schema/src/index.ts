@@ -17,3 +17,4 @@ export {
   type ValidationIssue,
 } from "./validate";
 export { migrate, parseHabPlan, habPlanJsonSchema, type ParseResult } from "./parse";
+export * from "./extraction";

@@ -11,6 +11,14 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prompts": "node scripts/build-prompts.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.15.0",
+    "@google/genai": "3.6.1",
+    "@habai/schema": "workspace:*",
+    "openai": "7.68.0",
+    "zod": "4.6.7"
   }
 }

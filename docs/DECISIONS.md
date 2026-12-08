@@ -71,3 +71,21 @@ Short ADRs. Each records the context, the decision and its consequences. Newest 
 - **Context:** ADR-007 planned to initialise shadcn/ui with the Phase 1 viewer.
 - **Decision:** The viewer needs only a few buttons and a list, so it uses plain Tailwind. shadcn/ui is initialised in Phase 2 with the 2D editor and inspector, which need real components (dialogs, sliders, tabs).
 - **Consequences:** No unused dependencies in Phase 1. Viewer controls are restyled when shadcn arrives.
+
+## ADR-013: Models return per-pass JSON in normalized image units
+
+- **Context:** PLAN.md §2 forbids model-generated geometry beyond `HabPlan` or patches, and §6.2 has models work in normalized coordinates while `plan-tools` calibrates the scale. A model cannot know metres before calibration.
+- **Decision:** `@habai/schema` defines one strict schema per pass (`PassAResult`, `PassBResult`, `PassCResult`) plus `RawPlan` (Pass A rooms + Pass B geometry), all in units of 0–1000 on the image's longest side. Pass C returns a restricted JSON Patch (`add`, `remove`, `replace`) on the `RawPlan`, not on the `HabPlan`. `plan-tools` converts a `RawPlan` into a `HabPlan` deterministically. Every object property is required and optional values are `null`; points are 2-item arrays, not tuples.
+- **Consequences:** One JSON Schema per pass works in OpenAI strict mode, Anthropic structured outputs and Gemini `responseJsonSchema`. Range limits are stripped from the provider copy (and kept as description text) and enforced by Zod afterwards. The critique loop re-runs cleanup after each patch, so the model never touches calibrated geometry.
+
+## ADR-014: Official SDK per provider, retries owned by the pipeline
+
+- **Context:** Four providers (PLAN.md §6.1), each with its own structured-output API and error types.
+- **Decision:** Adapters use `@anthropic-ai/sdk` (Messages API, `output_config.format`, adaptive thinking at effort `high`, server-side refusal fallback where the model supports it), `openai` (Chat Completions with a strict `json_schema` response format, which also serves OpenAI-compatible servers through `baseURL`) and `@google/genai` (`responseJsonSchema`). All three are Apache-2.0. Each adapter streams JSON text and maps errors to one `ProviderError` (`auth`, `rate-limit`, `server`, `bad-request`, `refusal`, `truncated`, `aborted`, `network`). SDK retries are off (`maxRetries: 0`); the pipeline retries retryable errors with exponential backoff.
+- **Consequences:** Backoff and cancellation behave the same on every provider, and cassette replay needs no SDK. Chat Completions rather than the OpenAI Responses API keeps one code path for OpenAI and compatible servers. `protobufjs` (pulled in by `@google/genai`) is denied its install script; it is not needed at runtime.
+
+## ADR-015: Prompts are Markdown, embedded by a generator
+
+- **Context:** Prompts must live in `packages/ai/prompts/*.md` and be versioned (PLAN.md §6.1), but Node, Vitest and Turbopack would each need a loader to import `.md`.
+- **Decision:** Each prompt file has frontmatter (`id`, `version`, `schema`) and `## System` / `## User` sections with `{{name}}` placeholders. `pnpm --filter @habai/ai prompts` writes `src/prompts.generated.ts`; a unit test fails if it is stale. `renderPrompt` throws on a missing or unused placeholder. The stamp `pass-a@x+pass-b@y+pass-c@z` goes into `meta.extractor.promptVersion`.
+- **Consequences:** No bundler configuration, and prompt edits show in diffs as Markdown. Contributors must run the generator after editing a prompt.
