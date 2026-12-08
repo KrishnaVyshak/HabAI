@@ -41,3 +41,33 @@ Short ADRs. Each records the context, the decision and its consequences. Newest 
 ## ADR-007: Deferred from Phase 0
 
 - **Decision:** shadcn/ui is initialised in Phase 1, together with the first real UI (the viewer), so that it is not added unused. The Dockerfile and Vercel config arrive once there is a server surface (Phase 2 route handlers). Both are tracked in `docs/STATUS.md`.
+
+## ADR-008: `Room.at` locates a room without a polygon
+
+- **Context:** PLAN.md §6.2 derives room polygons from the wall graph and matches them to AI room labels by containment, but the sketched `Room` shape has no point to test containment with.
+- **Decision:** `Room` gains an optional `at: [x, y]` (the label position on the plan). A room with `polygon` uses it as given; otherwise it claims the smallest derived face containing `at`. Unclaimed faces become unlabelled rooms of type `other`, with a warning.
+- **Consequences:** Pass A of the extraction pipeline must output label positions, which it already plans to ("rough centres"). Hand-authored samples use `at`, so face-finding is exercised by every sample.
+
+## ADR-009: Wall junction and opening geometry
+
+- **Context:** Walls must join cleanly at L, T and X junctions of mixed thickness, and openings must be cut without CSG (PLAN.md §7.1).
+- **Decision:** `plan-tools` builds a planar graph of centrelines, split at T and X junctions. At each node the incident edges are sorted by angle and each neighbouring pair shares the intersection of their facing offset lines (miter limit 4 × thickness, else square ends). Where one wall passes through a node it is the _continuous_ wall (thickest, then smallest id) and the others stop flush on its faces; where every wall ends at a node, each wall end also includes the node centre, so the walls tile the junction exactly. The engine slices each footprint along the wall axis at every opening into full-height, below-sill and above-head pieces. All pieces of one wall segment form one closed solid: side bands that lie flush against a neighbouring piece are not emitted, and side faces split at every sill and head height of that wall.
+- **Consequences:** Tests can assert exact invariants: wall footprints plus room floors tile the slab outline, and wall volume equals footprint area × height minus the openings. Skipping hidden bands removed visible shadow-map acne lines at every opening edge. Arc walls (`bulge`) are not supported yet.
+
+## ADR-010: Pure geometry step, thin three.js runtime
+
+- **Context:** Geometry must be testable in CI without WebGL, and deterministic.
+- **Decision:** `buildHouse(plan)` returns plain arrays (positions, normals, world-metre UVs, indices, solid ranges) merged per material slot. `HabEngine` only converts them to `BufferGeometry` and handles the scene, lights, camera and disposal. Triangulation uses three's `ShapeUtils.triangulateShape` (earcut inside) rather than a separate `earcut` dependency.
+- **Consequences:** Golden tests run in Node. The pure step can later move to a Web Worker unchanged. three r187 removed `PCFSoftShadowMap`, so the engine uses `PCFShadowMap`.
+
+## ADR-011: Samples are a workspace package
+
+- **Context:** The viewer, the golden tests and (in Phase 2) the eval harness all need the sample plans.
+- **Decision:** `samples/` is the `@habai/samples` workspace package: one folder per plan with `plan.habplan.json`, and an `index.ts` that lists them and exposes `loadSample(id)`, which validates and throws on bad data. The JSON stays language-neutral.
+- **Consequences:** Next.js bundles the JSON at build time, and the sample pages are prerendered. Phase 2 adds plan images and recorded LLM cassettes in the same folders.
+
+## ADR-012: shadcn/ui deferred to Phase 2
+
+- **Context:** ADR-007 planned to initialise shadcn/ui with the Phase 1 viewer.
+- **Decision:** The viewer needs only a few buttons and a list, so it uses plain Tailwind. shadcn/ui is initialised in Phase 2 with the 2D editor and inspector, which need real components (dialogs, sliders, tabs).
+- **Consequences:** No unused dependencies in Phase 1. Viewer controls are restyled when shadcn arrives.

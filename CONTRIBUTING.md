@@ -36,7 +36,7 @@ The provider interface lands in Phase 2 (`packages/ai`). Each provider will be a
 Sample plans power the demo and the benchmark.
 
 1. Use only a plan **you drew yourself** or one with a **permissive licence** (CC0, CC-BY or similar). Never submit plans scraped from listings or copyrighted sources.
-2. Open a "Contribute a floor plan" issue, or a PR that adds the image and a ground-truth `HabPlan` JSON under `samples/` (layout documented in Phase 1).
+2. Open a "Contribute a floor plan" issue, or a PR that adds a folder `samples/<id>/` with the image and a ground-truth `plan.habplan.json`, and registers it in `samples/index.ts`. Coordinates are metres; give each room an `at` point inside it. `pnpm test` then runs the golden geometry tests on it; update their snapshot with `pnpm test -u` and review the diff.
 3. State the source and licence in the PR. The eval harness picks up new samples automatically (Phase 2).
 
 ## Adding a catalog asset

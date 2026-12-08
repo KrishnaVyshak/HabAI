@@ -4,7 +4,7 @@
 
 HabAI is an open-source web app. A vision model reads a 2D house plan (image or PDF) and emits a strictly validated `HabPlan` JSON. A custom three.js engine then builds the house from it deterministically: mitred walls, doors and windows, floors, natural sun and sky lighting, and walk-through.
 
-> **Status: early development.** The monorepo scaffold is in place. The schema, engine and AI extraction are not built yet. [`docs/STATUS.md`](docs/STATUS.md) lists exactly what works.
+> **Status: early development (Phase 1 done).** The `HabPlan` schema, validators, wall graph and 3D engine work: three hand-authored sample plans build into lit, orbitable 3D houses at `/samples/<id>`. AI extraction from images is not built yet. [`docs/STATUS.md`](docs/STATUS.md) lists exactly what works.
 
 ## Planned features
 
@@ -20,7 +20,7 @@ Requires Node.js ≥ 22.12 and pnpm 12 (enable it with `corepack enable`).
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:3000
+pnpm dev          # http://localhost:3000, then open a sample plan
 ```
 
 Other commands: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`.
@@ -35,6 +35,7 @@ packages/ai/         Provider adapters, prompts, extraction pipeline
 packages/plan-tools/ Snapping, wall graph, room detection, scale calibration
 packages/catalog/    CC0 materials and furniture manifests
 packages/eval/       Benchmark harness
+samples/             Hand-authored sample plans (ground-truth HabPlan JSON)
 docs/                Architecture, decisions (ADRs), status, prompts
 ```
 
@@ -46,7 +47,7 @@ Floor plans are never stored or logged. API keys stay in your browser, or pass t
 
 ## Roadmap
 
-Phase 0 scaffold ✅ · Phase 1 schema + engine MVP · Phase 2 AI extraction + review · Phase 3 realism · Phase 4 interaction + furniture · Phase 5 cinematic output + sharing · Phase 6 multi-storey, roofs, v0.1.0.
+Phase 0 scaffold ✅ · Phase 1 schema + engine MVP ✅ · Phase 2 AI extraction + review · Phase 3 realism · Phase 4 interaction + furniture · Phase 5 cinematic output + sharing · Phase 6 multi-storey, roofs, v0.1.0.
 
 ## Contributing
 
