@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+  - "samples"
 
 # eslint-config-next pulls in plugins (react, jsx-a11y, import) that have not yet added
 # ESLint 10 to their peer ranges. Next.js documents ESLint 10 as supported (see

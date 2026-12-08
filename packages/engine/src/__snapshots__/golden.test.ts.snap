@@ -1,0 +1,176 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden geometry: 1bhk > matches the golden summary 1`] = `
+{
+  "bounds": {
+    "max": [
+      7.125,
+      3,
+      8.125,
+    ],
+    "min": [
+      -0.125,
+      -0.155,
+      -0.125,
+    ],
+  },
+  "rooms": {
+    "r-bath": 4.77,
+    "r-bed": 13.273,
+    "r-kitchen": 11.249,
+    "r-living": 17.283,
+    "r-utility": 3.569,
+  },
+  "slabArea": 59.503,
+  "solids": {
+    "ceiling": 0,
+    "door": 4,
+    "floor-tile": 0,
+    "floor-wood": 0,
+    "frame": 40,
+    "glass": 7,
+    "slab": 1,
+    "wall": 39,
+  },
+  "totalRoomArea": 50.144,
+  "triangles": {
+    "ceiling": 10,
+    "door": 48,
+    "floor-tile": 6,
+    "floor-wood": 4,
+    "frame": 480,
+    "glass": 84,
+    "slab": 12,
+    "wall": 500,
+  },
+  "vertices": {
+    "ceiling": 20,
+    "door": 96,
+    "floor-tile": 12,
+    "floor-wood": 8,
+    "frame": 960,
+    "glass": 168,
+    "slab": 24,
+    "wall": 984,
+  },
+}
+`;
+
+exports[`golden geometry: 2bhk > matches the golden summary 1`] = `
+{
+  "bounds": {
+    "max": [
+      10.125,
+      3,
+      10.125,
+    ],
+    "min": [
+      -0.125,
+      -0.155,
+      -0.125,
+    ],
+  },
+  "rooms": {
+    "r-bath1": 4.38,
+    "r-bath2": 4.306,
+    "r-bed1": 18.326,
+    "r-bed2": 18.326,
+    "r-dining": 8.898,
+    "r-kitchen": 13.516,
+    "r-living": 23.136,
+  },
+  "slabArea": 104.653,
+  "solids": {
+    "ceiling": 0,
+    "door": 6,
+    "floor-tile": 0,
+    "floor-wood": 0,
+    "frame": 55,
+    "glass": 10,
+    "slab": 1,
+    "wall": 50,
+  },
+  "totalRoomArea": 90.889,
+  "triangles": {
+    "ceiling": 14,
+    "door": 72,
+    "floor-tile": 6,
+    "floor-wood": 8,
+    "frame": 660,
+    "glass": 120,
+    "slab": 12,
+    "wall": 632,
+  },
+  "vertices": {
+    "ceiling": 28,
+    "door": 144,
+    "floor-tile": 12,
+    "floor-wood": 16,
+    "frame": 1320,
+    "glass": 240,
+    "slab": 24,
+    "wall": 1248,
+  },
+}
+`;
+
+exports[`golden geometry: 3bhk-l > matches the golden summary 1`] = `
+{
+  "bounds": {
+    "max": [
+      15.125,
+      3,
+      15.125,
+    ],
+    "min": [
+      -0.125,
+      -0.155,
+      -0.125,
+    ],
+  },
+  "rooms": {
+    "r-bath3": 6.633,
+    "r-bed2": 16.488,
+    "r-bed3": 18.326,
+    "r-corridor": 6.968,
+    "r-dining": 15.921,
+    "r-kitchen": 15.921,
+    "r-living": 32.911,
+    "r-master": 18.519,
+    "r-mbath": 8.868,
+    "r-pooja": 6.747,
+  },
+  "slabArea": 167.953,
+  "solids": {
+    "ceiling": 0,
+    "door": 7,
+    "floor-tile": 0,
+    "floor-wood": 0,
+    "frame": 73,
+    "glass": 15,
+    "slab": 1,
+    "wall": 70,
+  },
+  "totalRoomArea": 147.303,
+  "triangles": {
+    "ceiling": 22,
+    "door": 84,
+    "floor-tile": 10,
+    "floor-wood": 12,
+    "frame": 876,
+    "glass": 180,
+    "slab": 20,
+    "wall": 892,
+  },
+  "vertices": {
+    "ceiling": 42,
+    "door": 168,
+    "floor-tile": 20,
+    "floor-wood": 22,
+    "frame": 1752,
+    "glass": 360,
+    "slab": 36,
+    "wall": 1758,
+  },
+}
+`;

@@ -1,0 +1,385 @@
+{
+  "version": "1",
+  "meta": {
+    "title": "2BHK house",
+    "source": {
+      "width": 500,
+      "height": 500
+    },
+    "scale": {
+      "pxPerMeter": 50,
+      "method": "user",
+      "confidence": 1
+    },
+    "northDeg": 0
+  },
+  "storeys": [
+    {
+      "id": "ground",
+      "name": "Ground floor",
+      "elevation": 0,
+      "height": 3.0,
+      "slabThickness": 0.15,
+      "walls": [
+        {
+          "id": "e1",
+          "a": [0, 0],
+          "b": [10, 0],
+          "thickness": 0.23,
+          "kind": "exterior",
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "e2",
+          "a": [10, 0],
+          "b": [10, 10],
+          "thickness": 0.23,
+          "kind": "exterior",
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "e3",
+          "a": [10, 10],
+          "b": [0, 10],
+          "thickness": 0.23,
+          "kind": "exterior",
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "e4",
+          "a": [0, 10],
+          "b": [0, 0],
+          "thickness": 0.23,
+          "kind": "exterior",
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "i1",
+          "a": [5, 0],
+          "b": [5, 5],
+          "thickness": 0.15,
+          "kind": "interior",
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "i2",
+          "a": [5, 3],
+          "b": [10, 3],
+          "thickness": 0.15,
+          "kind": "interior",
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "i3",
+          "a": [0, 5],
+          "b": [10, 5],
+          "thickness": 0.15,
+          "kind": "interior",
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "i4",
+          "a": [4, 5],
+          "b": [4, 10],
+          "thickness": 0.15,
+          "kind": "interior",
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "i5",
+          "a": [6, 5],
+          "b": [6, 10],
+          "thickness": 0.15,
+          "kind": "interior",
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "p1",
+          "a": [4, 7.5],
+          "b": [6, 7.5],
+          "thickness": 0.115,
+          "kind": "partition",
+          "confidence": 1,
+          "source": "user"
+        }
+      ],
+      "openings": [
+        {
+          "id": "d-main",
+          "wallId": "e1",
+          "kind": "door",
+          "offset": 2.5,
+          "width": 1.0,
+          "height": 2.1,
+          "sill": 0,
+          "swing": {
+            "hinge": "a",
+            "side": "left",
+            "inward": true
+          },
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "s-liv",
+          "wallId": "e4",
+          "kind": "sliding",
+          "offset": 7.5,
+          "width": 1.8,
+          "height": 2.1,
+          "sill": 0,
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "w-kit",
+          "wallId": "e1",
+          "kind": "window",
+          "offset": 7.5,
+          "width": 1.2,
+          "height": 1.0,
+          "sill": 1.05,
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "w-kit2",
+          "wallId": "e2",
+          "kind": "window",
+          "offset": 1.5,
+          "width": 1.0,
+          "height": 1.0,
+          "sill": 1.05,
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "w-din",
+          "wallId": "e2",
+          "kind": "window",
+          "offset": 4.0,
+          "width": 1.2,
+          "height": 1.2,
+          "sill": 0.9,
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "d-kit",
+          "wallId": "i2",
+          "kind": "door",
+          "offset": 3.0,
+          "width": 0.9,
+          "height": 2.1,
+          "sill": 0,
+          "swing": {
+            "hinge": "a",
+            "side": "right",
+            "inward": true
+          },
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "a-din",
+          "wallId": "i1",
+          "kind": "archway",
+          "offset": 4.0,
+          "width": 1.4,
+          "height": 2.1,
+          "sill": 0,
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "d-bed1",
+          "wallId": "i3",
+          "kind": "door",
+          "offset": 2.0,
+          "width": 0.9,
+          "height": 2.1,
+          "sill": 0,
+          "swing": {
+            "hinge": "a",
+            "side": "left",
+            "inward": true
+          },
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "d-bath1",
+          "wallId": "i3",
+          "kind": "door",
+          "offset": 4.5,
+          "width": 0.75,
+          "height": 2.1,
+          "sill": 0,
+          "swing": {
+            "hinge": "a",
+            "side": "left",
+            "inward": true
+          },
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "d-bed2",
+          "wallId": "i3",
+          "kind": "door",
+          "offset": 7.0,
+          "width": 0.9,
+          "height": 2.1,
+          "sill": 0,
+          "swing": {
+            "hinge": "b",
+            "side": "left",
+            "inward": true
+          },
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "d-bath2",
+          "wallId": "i5",
+          "kind": "door",
+          "offset": 3.75,
+          "width": 0.75,
+          "height": 2.1,
+          "sill": 0,
+          "swing": {
+            "hinge": "b",
+            "side": "left",
+            "inward": true
+          },
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "w-bed1a",
+          "wallId": "e3",
+          "kind": "window",
+          "offset": 8.0,
+          "width": 1.5,
+          "height": 1.2,
+          "sill": 0.9,
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "w-bed1b",
+          "wallId": "e4",
+          "kind": "window",
+          "offset": 2.5,
+          "width": 1.2,
+          "height": 1.2,
+          "sill": 0.9,
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "w-bed2a",
+          "wallId": "e3",
+          "kind": "window",
+          "offset": 2.0,
+          "width": 1.5,
+          "height": 1.2,
+          "sill": 0.9,
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "w-bed2b",
+          "wallId": "e2",
+          "kind": "window",
+          "offset": 7.5,
+          "width": 1.2,
+          "height": 1.2,
+          "sill": 0.9,
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "w-bath2",
+          "wallId": "e3",
+          "kind": "window",
+          "offset": 5.0,
+          "width": 0.6,
+          "height": 0.6,
+          "sill": 1.5,
+          "confidence": 1,
+          "source": "user"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "r-living",
+          "label": "Living",
+          "type": "living",
+          "at": [2.5, 2.5],
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "r-kitchen",
+          "label": "Kitchen",
+          "type": "kitchen",
+          "at": [7.5, 1.5],
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "r-dining",
+          "label": "Dining",
+          "type": "dining",
+          "at": [7.5, 4],
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "r-bed1",
+          "label": "Bedroom 1",
+          "type": "bedroom",
+          "at": [2, 7.5],
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "r-bath1",
+          "label": "Common bath",
+          "type": "bathroom",
+          "at": [5, 6.25],
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "r-bath2",
+          "label": "Attached bath",
+          "type": "bathroom",
+          "at": [5, 8.75],
+          "confidence": 1,
+          "source": "user"
+        },
+        {
+          "id": "r-bed2",
+          "label": "Bedroom 2",
+          "type": "bedroom",
+          "at": [8, 7.5],
+          "confidence": 1,
+          "source": "user"
+        }
+      ],
+      "stairs": [],
+      "fixtures": []
+    }
+  ]
+}

@@ -15,5 +15,8 @@
   },
   "dependencies": {
     "@habai/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@habai/samples": "workspace:*"
   }
 }
