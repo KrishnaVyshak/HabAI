@@ -33,3 +33,6 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 .vercel
+
+# viewer review screenshots (apps/web/e2e/viewer.spec.ts)
+apps/web/screenshots/

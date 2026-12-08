@@ -224,6 +224,15 @@ importers:
 
   apps/web:
     dependencies:
+      '@habai/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
+      '@habai/samples':
+        specifier: workspace:*
+        version: link:../../samples
+      '@habai/schema':
+        specifier: workspace:*
+        version: link:../../packages/schema
       next:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.17)(@playwright/test@1.65.2)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
