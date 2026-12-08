@@ -1,9 +1,19 @@
 /**
  * @packageDocumentation
- * HabPlan Zod schema, types, JSON Schema, migrations and validators.
- *
- * Phase 0 scaffold: this package has no functionality yet. See docs/STATUS.md.
+ * The HabPlan contract: Zod schema and types, a migration hook, a JSON Schema
+ * export for LLM structured output, and validators that go beyond the shape.
  */
 
-/** The npm name of this package. */
-export const PACKAGE_NAME = "@habai/schema";
+export * from "./schema";
+export { roomTypeFromLabel } from "./room-label";
+export {
+  validatePlan,
+  validateStorey,
+  isBuildable,
+  wallHeight,
+  TOLERANCE,
+  SANITY,
+  type IssueCode,
+  type ValidationIssue,
+} from "./validate";
+export { migrate, parseHabPlan, habPlanJsonSchema, type ParseResult } from "./parse";
