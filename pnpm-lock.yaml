@@ -271,6 +271,12 @@ importers:
 
   packages/engine:
     dependencies:
+      '@habai/plan-tools':
+        specifier: workspace:*
+        version: link:../plan-tools
+      '@habai/schema':
+        specifier: workspace:*
+        version: link:../schema
       three:
         specifier: 0.187.0
         version: 0.187.0
@@ -281,7 +287,11 @@ importers:
 
   packages/eval: {}
 
-  packages/plan-tools: {}
+  packages/plan-tools:
+    dependencies:
+      '@habai/schema':
+        specifier: workspace:*
+        version: link:../schema
 
   packages/schema:
     dependencies:

@@ -1,9 +1,32 @@
 /**
  * @packageDocumentation
- * Geometry utilities: snapping, wall graph, room detection, scale calibration.
- *
- * Phase 0 scaffold: this package has no functionality yet. See docs/STATUS.md.
+ * Deterministic plan geometry: the wall graph, mitered wall footprints (the
+ * engine's junction input) and room derivation by face-finding.
  */
 
-/** The npm name of this package. */
-export const PACKAGE_NAME = "@habai/plan-tools";
+export {
+  buildWallGraph,
+  edgeDirection,
+  otherNode,
+  type GraphEdge,
+  type GraphNode,
+  type WallGraph,
+} from "./wall-graph";
+export {
+  computeEdgeCorners,
+  computeWallFootprints,
+  MITER_LIMIT,
+  type EdgeEndCorners,
+  type WallFootprint,
+  type WallSegment,
+} from "./junctions";
+export {
+  deriveRooms,
+  findFaces,
+  offsetFace,
+  type DerivedRoom,
+  type Face,
+  type RoomIssue,
+  type StoreyLayout,
+} from "./rooms";
+export { pointInPolygon, signedArea } from "./vec";
