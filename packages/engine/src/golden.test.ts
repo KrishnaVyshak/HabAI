@@ -128,6 +128,11 @@ describe.each(SAMPLES.map((s) => s.id))("golden geometry: %s", (id) => {
       (s, k) => s + (sm.meshes[k] ? Math.abs(capArea(sm.meshes[k])) : 0),
       0,
     );
+    // Every room here has a ceiling (none is open to the sky).
+    expect(Math.abs(capArea(sm.meshes.ceiling!))).toBeCloseTo(
+      sm.layout.rooms.reduce((s, r) => s + r.area, 0),
+      6,
+    );
     expect(floorArea).toBeCloseTo(
       sm.layout.rooms.reduce((s, r) => s + r.area, 0),
       6,

@@ -110,12 +110,33 @@ export class MeshBuilder {
 
   /**
    * A vertical prism over a simple polygon, from `y0` to `y1`: top, bottom and
-   * one quad per edge. Watertight when the polygon is simple.
+   * one band of quads per edge. Watertight when the polygon is simple and no
+   * side band is hidden.
+   *
+   * Options for wall pieces:
+   * - `levels`: extra heights at which side faces are split, so that touching
+   *   pieces share vertices along their common edges.
+   * - `hidden(p, q, ya, yb)`: return true to skip a side band that lies flush
+   *   against a neighbouring piece. Hidden faces would only add shadow-map
+   *   acne along the joint.
+   * - `solid`: record the prism as its own closed solid (default true). Pass
+   *   false when the caller groups several pieces into one solid.
    */
-  prism(polygon: readonly Vec2[], y0: number, y1: number): void {
+  prism(
+    polygon: readonly Vec2[],
+    y0: number,
+    y1: number,
+    options: {
+      levels?: readonly number[];
+      hidden?: (p: Vec2, q: Vec2, ya: number, yb: number) => boolean;
+      solid?: boolean;
+    } = {},
+  ): void {
     if (y1 - y0 <= 1e-6 || polygon.length < 3) return;
+    const { levels = [], hidden, solid = true } = options;
     const poly = signedArea2(polygon) < 0 ? [...polygon].reverse() : [...polygon];
-    this.beginSolid();
+    const ys = [y0, ...levels.filter((y) => y > y0 + 1e-6 && y < y1 - 1e-6), y1];
+    if (solid) this.beginSolid();
     this.cap(poly, [], y1, true);
     this.cap(poly, [], y0, false);
     for (let i = 0; i < poly.length; i++) {
@@ -129,13 +150,18 @@ export class MeshBuilder {
       const n: Vec3 = [dy / l, 0, -dx / l];
       const u0 = (p[0] * dx + p[1] * dy) / l;
       const u1 = u0 + l;
-      this.quad([p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [p[0], y1, p[1]], n, [
-        [u0, y0],
-        [u1, y0],
-        [u1, y1],
-        [u0, y1],
-      ]);
+      for (let k = 1; k < ys.length; k++) {
+        const ya = ys[k - 1]!;
+        const yb = ys[k]!;
+        if (hidden?.(p, q, ya, yb)) continue;
+        this.quad([p[0], ya, p[1]], [q[0], ya, q[1]], [q[0], yb, q[1]], [p[0], yb, p[1]], n, [
+          [u0, ya],
+          [u1, ya],
+          [u1, yb],
+          [u0, yb],
+        ]);
+      }
     }
-    this.endSolid();
+    if (solid) this.endSolid();
   }
 }

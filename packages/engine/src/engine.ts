@@ -96,7 +96,7 @@ export class HabEngine {
   private readonly ground: Mesh<PlaneGeometry, MeshStandardMaterial>;
   private house = new Group();
   private model: HouseModel | undefined;
-  private sunAngles: SunAngles = { azimuthDeg: 150, elevationDeg: 48 };
+  private sunAngles: SunAngles = { azimuthDeg: -60, elevationDeg: 52 };
   private dirty = true;
   private disposed = false;
   private readonly resizeObserver: ResizeObserver | undefined;
@@ -135,6 +135,7 @@ export class HabEngine {
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
+    this.controls.zoomToCursor = true;
     this.controls.maxPolarAngle = Math.PI / 2 - 0.02;
     this.controls.addEventListener("change", () => this.requestRender());
 
@@ -176,7 +177,8 @@ export class HabEngine {
     const { center, radius } = this.frame();
     const angles: Record<ViewPreset, [number, number]> = {
       iso: [-35, 42],
-      top: [0, 89.5],
+      // From the plan's bottom edge, so screen axes match the drawing: +x right, plan-up up.
+      top: [180, 89.5],
       front: [0, 22],
       side: [90, 22],
     };
