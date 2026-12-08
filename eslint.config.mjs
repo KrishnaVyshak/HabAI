@@ -1,18 +1,26 @@
+// Root ESLint config: covers the framework-agnostic packages and root scripts.
+// apps/web has its own config (eslint-config-next) and is linted from there.
+import js from "@eslint/js";
+import prettier from "eslint-config-prettier/flat";
 import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import tseslint from "typescript-eslint";
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  // Override default ignores of eslint-config-next.
+export default defineConfig([
   globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
+    "**/node_modules/**",
+    "node_modules.stale/**",
+    "**/dist/**",
+    "**/.turbo/**",
+    "**/coverage/**",
+    "apps/**",
   ]),
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  {
+    rules: {
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/consistent-type-imports": "error",
+    },
+  },
+  prettier,
 ]);
-
-export default eslintConfig;

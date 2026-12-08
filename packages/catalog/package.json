@@ -1,0 +1,16 @@
+{
+  "name": "@habai/catalog",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CC0 material and furniture manifests with attribution.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  }
+}

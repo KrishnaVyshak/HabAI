@@ -1,0 +1,16 @@
+{
+  "name": "@habai/engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-agnostic three.js engine that builds a 3D house from a HabPlan.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  }
+}

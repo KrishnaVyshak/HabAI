@@ -1,0 +1,13 @@
+node_modules
+node_modules.stale
+.next
+.turbo
+dist
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+apps/web/next-env.d.ts
+PLAN.md
+.changeset/*.md
+apps/web/AGENTS.md

@@ -1,0 +1,28 @@
+name: Contribute a floor plan
+description: Offer a floor plan (with ground truth) for the samples and benchmark.
+labels: ["area:eval", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve HabAI's benchmark. See CONTRIBUTING.md, "Contribute a plan".
+        Only submit plans you drew yourself or that carry a permissive licence (CC0, CC-BY or similar).
+  - type: input
+    id: source
+    attributes:
+      label: Source and licence of the plan image
+      placeholder: "Drawn by me, released under CC0"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Storeys, units used on the plan, anything unusual.
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I have the right to share this plan under the stated licence.
+          required: true

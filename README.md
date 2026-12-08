@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HabAI
 
-## Getting Started
+**Drop in a floor plan, get a walkable, beautifully lit 3D home in under a minute.**
 
-First, run the development server:
+HabAI is an open-source web app. A vision model reads a 2D house plan (image or PDF) and emits a strictly validated `HabPlan` JSON. A custom three.js engine then builds the house from it deterministically: mitred walls, doors and windows, floors, natural sun and sky lighting, and walk-through.
+
+> **Status: early development.** The monorepo scaffold is in place. The schema, engine and AI extraction are not built yet. [`docs/STATUS.md`](docs/STATUS.md) lists exactly what works.
+
+## Planned features
+
+- Upload a PNG, JPG, WebP or PDF plan, or use a bundled sample. Demo mode works with no API key.
+- Bring your own key: Anthropic, OpenAI, Google Gemini, or any OpenAI-compatible endpoint (Ollama, vLLM, OpenRouter).
+- Live construction as the AI streams results, with a 2D review editor for fixing mistakes.
+- Accurate sun position, sky lighting, window daylight, time-of-day presets and quality tiers.
+- Orbit, walk-through, cutaway, measure, path-traced stills, fly-through video and glTF export.
+
+## Quickstart
+
+Requires Node.js ≥ 22.12 and pnpm 12 (enable it with `corepack enable`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other commands: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Repository layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+apps/web/            Next.js app (UI, route handlers)
+packages/schema/     HabPlan schema, validators, migrations
+packages/engine/     Framework-agnostic three.js engine
+packages/ai/         Provider adapters, prompts, extraction pipeline
+packages/plan-tools/ Snapping, wall graph, room detection, scale calibration
+packages/catalog/    CC0 materials and furniture manifests
+packages/eval/       Benchmark harness
+docs/                Architecture, decisions (ADRs), status, prompts
+```
 
-## Learn More
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the data flow.
 
-To learn more about Next.js, take a look at the following resources:
+## Privacy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Floor plans are never stored or logged. API keys stay in your browser, or pass through a stateless proxy that never logs them. See [`SECURITY.md`](SECURITY.md).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Roadmap
 
-## Deploy on Vercel
+Phase 0 scaffold ✅ · Phase 1 schema + engine MVP · Phase 2 AI extraction + review · Phase 3 realism · Phase 4 interaction + furniture · Phase 5 cinematic output + sharing · Phase 6 multi-storey, roofs, v0.1.0.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contributing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Contributions are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Licence
+
+[Apache-2.0](LICENSE). Bundled assets are CC0 or compatible, with attribution in the catalog manifests.

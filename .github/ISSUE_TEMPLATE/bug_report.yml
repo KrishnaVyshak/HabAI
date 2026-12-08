@@ -1,0 +1,30 @@
+name: Bug report
+description: Something is broken or looks wrong.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the problem. Screenshots of the 3D view help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open a sample plan\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+  - type: input
+    id: env
+    attributes:
+      label: Browser, OS and GPU
+      placeholder: "Chrome 140, Windows 11, Intel Iris Xe"
+  - type: markdown
+    attributes:
+      value: "Please do not attach floor plans you do not have the rights to share, and never paste API keys."

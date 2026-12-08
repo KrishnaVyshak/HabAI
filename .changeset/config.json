@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "main",
+  "access": "restricted",
+  "ignore": [],
+  "fixed": [],
+  "linked": [],
+  "stagedPublishing": false,
+  "format": "auto",
+  "updateInternalDependencies": "patch",
+  "commit": false,
+  "changelog": "@changesets/cli/changelog",
+  "privatePackages": { "version": true, "tag": true }
+}
